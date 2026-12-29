@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Jefe x Guera</title>
+<meta property="og:title" content="Jefe x Guera">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c15);--card:light-dark(#fff,#2a1621);--soft:light-dark(#fbeaf1,#3a1f2d);--line:light-dark(#ecd0dc,#4d2c3d);--ink:light-dark(#2a1420,#fbeef4);--mute:light-dark(#74566a,#c9a6b7);--band:light-dark(#b3124f,#7d0c37);--pink:light-dark(#b3124f,#ff8fb6);--teal:light-dark(#08757a,#0b8086);--sun:#ffb82e;--err:light-dark(#a3180c,#ffa79d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,textarea,select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px}
+textarea{resize:vertical;display:block}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+header{background:var(--band);color:#fff}
+.top{display:flex;align-items:center;gap:8px;padding-top:14px}
+h1{font-size:clamp(32px,7vw,48px);flex:1}
+.top button{background:none;border-color:#ffffff80;color:#fff;padding:6px 12px}
+.turns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:16px 14px}
+.turns a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;line-height:1.25;font-weight:500;min-height:56px}
+.turns b{font:700 clamp(44px,11vw,68px)/1 Gabarito,system-ui,sans-serif}
+.turns a:first-child b{color:var(--sun)}
+.papel{display:block;width:100%;height:74px;background:var(--bg)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:14px 4px}
+.bar .new{background:var(--band);border-color:var(--band);color:#fff;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:4px;scrollbar-width:none}
+.chips button{flex:none;border-radius:99px;font-weight:500;padding:6px 14px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding-block:12px 64px}
+.cols{display:grid;gap:32px;align-items:start}
+@media(min-width:860px){.cols{grid-template-columns:1fr 1fr}}
+section>h2,summary h2{font-size:24px}
+section>h2{margin-bottom:12px}
+.list{display:grid;gap:14px}
+.none{background:var(--soft);border-radius:16px;padding:22px 18px;color:var(--mute);margin:0}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;scroll-margin-top:16px}
+article.hit{outline:3px solid var(--sun)}
+article h3{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--mute);align-items:center}
+.kind{background:var(--soft);color:var(--pink);font-weight:600;border-radius:8px;padding:2px 9px}
+.due{font-weight:600;color:var(--ink)}.late{color:var(--err)}
+.fresh{background:var(--sun);color:#2a1420;font-weight:600;border-radius:8px;padding:2px 9px}
+.txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pics button{padding:0;border:0;overflow:hidden;background:var(--soft);display:block}
+.pics img{display:block;width:100%;height:170px;object-fit:contain}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts>*{flex:1 1 auto}
+.yes{background:var(--teal);border-color:var(--teal);color:#fff}
+.stamp{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.stamp b{font:700 20px/1.2 Gabarito,system-ui,sans-serif}
+.stamp small,.up small{font-size:13px;color:var(--mute)}
+.ups{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.up p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.say{display:flex;gap:8px;align-items:end}.say textarea{flex:1}
+.tools{display:flex;flex-wrap:wrap;gap:0 18px}
+.tools button,.tools a,.lnk{border:0;background:none;padding:6px 0;font-size:15px;color:var(--pink);min-height:44px}
+article details summary{cursor:pointer;color:var(--pink);font-weight:600;font-size:15px;padding-block:10px}
+article details .rec{display:grid;gap:10px}
+.more{margin-top:32px}.more>summary{cursor:pointer;padding-block:10px;margin-bottom:8px}.more h2{display:inline}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:6px 8px}
+.seg [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92dvh;padding:18px;overflow:auto}
+dialog::backdrop{background:#1b0c15b3}
+form{display:grid;gap:14px}form h2{font-size:26px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}label>*{font-weight:400;font-size:16px}
+.two{align-items:end;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+#view{background:#1b0c15;padding:8px;width:auto;max-width:96vw}#view img{display:block;max-width:100%;max-height:80dvh;margin:auto}#view button{width:100%;margin-top:8px}
+#note{background:var(--soft);padding:12px 14px;border-radius:12px;margin:12px 0 0}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9;font-weight:500}
+
+.send{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:12px;margin-bottom:32px}
+.one{margin-bottom:32px}
+.foot{color:var(--mute);font-size:14px;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+<div class="in">
+<div class="top"><h1>Jefe x Guera</h1><button id="lang" type="button"></button></div>
+<nav class="turns"><a href="#" id="toG"><b id="nG">–</b><span id="tG"></span></a><a href="#" id="toJ"><b id="nJ">–</b><span id="tJ"></span></a></nav>
+</div>
+<svg class="papel" aria-hidden="true"><defs><pattern id="pp" width="520" height="74" patternUnits="userSpaceOnUse"><rect width="520" height="8" fill="var(--band)"/><g id="flags" fill-rule="evenodd"></g></pattern></defs><rect width="100%" height="74" fill="url(#pp)"/></svg>
+</header>
+<div class="in">
+<p id="note" role="status" hidden></p>
+<main>
+<section class="one" id="one" hidden><h2></h2><div class="list"></div></section>
+<div class="cols">
+<section id="german"><h2></h2><div class="list"></div></section>
+<section id="jamie"><h2></h2><div class="list"></div></section>
+</div>
+<section class="send" style="margin-top:32px"><h2 id="hS"></h2><textarea id="msg" rows="2"></textarea><a class="btn yes" id="go" target="_blank" rel="noopener"></a></section>
+<details class="more" id="done"><summary><h2></h2></summary><div class="list"></div></details>
+<p class="foot" id="foot"></p>
+</main>
+</div>
+<dialog id="view"><img alt=""><button type="button"></button></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* Nothing private lives in this file. The list is encrypted in data.json; the key is only in the link Jamie shares. */
+const $=i=>document.getElementById(i);
+const ES={lang:'English',wG:'te esperan a ti',wJ:'los tiene Jamie',hO:'Jamie te mandó esto',hG:'Te esperan a ti',hJ:'Los tiene Jamie',hD:'Terminado',nG:'Nada te espera por ahora.',nJ:'Jamie no tiene nada pendiente.',nD:'Aquí se guarda lo terminado.',load:'Cargando…',hS:'Mandarle algo a Jamie',mP:'Escribe lo que necesitas',go:'Abrir en WhatsApp',
+plaza:'Plaza Frida',cafe:'Plaza Frida Café',real:'Bienes raíces',misc:'Varios',events:'eventos',grants:'subvenciones',soccer:'canchas de fútbol',needs:'necesidades',
+show:'Para ver',ask:'Pregunta',approve:'Aprobación',sent:'Tú lo mandaste',yes:'Aprobar',change:'Necesita cambios',no:'No',seen:'Visto',send:'Contestar',aYes:'Aprobado',aChange:'Necesita cambios',aNo:'No aprobado',aSeen:'Visto',noteP:'Agrega una nota (opcional)',ansP:'Escribe la respuesta',sayP:'Escribe algo sobre esto',say:'Mandar',
+s_new:'Recibido',s_work:'En proceso',s_wait:'Jamie necesita tu respuesta',s_done:'Listo',due:'Para el {0}',late:'Era para el {0}',open:'Abrir enlace',pdf:'Abrir PDF',how:'Tu respuesta se abre en WhatsApp. Solo toca enviar.',sentA:'Preparaste: {0}',sentN:'Si ya tocaste enviar en WhatsApp, Jamie la tiene.',redo:'Contestar otra vez',upd:'Actualizado: {0}',nokey:'Abre esta página con el enlace que Jamie fijó en WhatsApp.',bad:'No se pudo cargar la lista. Revisa tu conexión o pídele a Jamie el enlace nuevo.',none:'Primero escribe algo.',close:'Cerrar',tap:'Jamie, toca para guardar:',by:'Tu respuesta, {0}',photo:'Pídele a Jamie las fotos por WhatsApp.'};
+const EN={lang:'Español',wG:'waiting on you',wJ:'with Jamie',hO:'Jamie sent you this',hG:'Waiting on you',hJ:'With Jamie',hD:'Finished',nG:'Nothing is waiting on you right now.',nJ:'Nothing is with Jamie right now.',nD:'Finished items collect here.',load:'Loading…',hS:'Send something to Jamie',mP:'Write what you need',go:'Open in WhatsApp',
+plaza:'Plaza Frida',cafe:'Plaza Frida Café',real:'Real estate',misc:'Miscellaneous',events:'events',grants:'grants',soccer:'soccer fields',needs:'needs',
+show:'To see',ask:'Question',approve:'Approval',sent:'You sent this',yes:'Approve',change:'Needs changes',no:'No',seen:'Seen',send:'Answer',aYes:'Approved',aChange:'Needs changes',aNo:'Not approved',aSeen:'Seen',noteP:'Add a note (optional)',ansP:'Type the answer',sayP:'Write something about this',say:'Send',
+s_new:'Received',s_work:'Working on it',s_wait:'Jamie needs your answer',s_done:'Done',due:'Due {0}',late:'Was due {0}',open:'Open link',pdf:'Open PDF',how:'Your answer opens in WhatsApp. Just press send.',sentA:'You chose: {0}',sentN:'If you pressed send in WhatsApp, Jamie has it.',redo:'Answer again',upd:'Updated: {0}',nokey:'Open this page with the link Jamie pinned in WhatsApp.',bad:'The list did not load. Check your connection, or ask Jamie for the new link.',none:'Write something first.',close:'Close',tap:'Jamie, tap to save:',by:'Your answer, {0}',photo:'Jamie can send you the photos on WhatsApp.'};
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let lang=store.get('jxg-lang')||(/^en/i.test(navigator.language)?'en':'es'),K='',one=null,data=null,state='load',sent={},vals={};
+try{sent=JSON.parse(store.get('jxg-sent')||'{}')}catch{}
+const T=(k,...a)=>((lang==='es'?ES:EN)[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+function el(t,p={},...kids){const e=document.createElement(t);for(const k in p){const v=p[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+const day=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)},loc=()=>lang==='es'?'es-MX':'en-US';
+const fmt=d=>d.toLocaleDateString(loc(),{month:'short',day:'numeric'}),when=ms=>{const d=new Date(ms);return fmt(d)+', '+d.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'})};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const https=u=>typeof u==='string'&&/^https:\/\//i.test(u);
+const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3000)}
+async function open(buf){const k=await crypto.subtle.importKey('raw',bytes(K),'AES-GCM',false,['decrypt']);const b=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}
+const get=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return open(await r.arrayBuffer())};
+const files={};const file=f=>files[f.id]??=get('f/'+f.id+'.bin').then(b=>URL.createObjectURL(new Blob([b],{type:f.k==='pdf'?'application/pdf':f.t||'image/jpeg'})));
+
+const turn=i=>i.done?'done':i.type==='sent'?(i.status==='done'?'done':i.status==='wait'?'german':'jamie'):!i.ans?'german':i.type==='show'?'done':'jamie';
+const back=c=>((one?.back)||data?.back||'')+'#r-'+c;
+const to=()=>String(data?.to||one?.to||'').replace(/\D/g,'');
+/* the message German sends: readable first, then a link that lets Jamie save it with one tap */
+const wa=(head,text,code)=>'https://wa.me/'+to()+'?text='+encodeURIComponent([head,text?'» '+text:'','',T('tap')+' '+back(code)].filter((x,n)=>x||n===2).join('\n'));
+function link(cls,label,make){return el('a',{class:'btn '+cls,href:'#',target:'_blank',rel:'noopener',onclick:e=>{const h=make();if(!h){e.preventDefault();toast(T('none'));return}e.currentTarget.href=h}},label)}
+const val=id=>($(id)?.value||'').trim();
+function mark(i,label){sent[i.id]={l:label,at:Date.now()};store.set('jxg-sent',JSON.stringify(sent));setTimeout(render,600)}
+function choose(i,pre){
+ const pick=(label,said,code,cls)=>link(cls||'',label,()=>{const h=wa('*'+said+'*: '+i.title,val(pre+'n-'+i.id),i.id+'-'+code);mark(i,said);return h});
+ const free=i.type==='ask'&&!i.opts?.length,b=el('div',{class:'list'}),r=el('div',{class:'acts'});
+ if(i.type!=='show')b.append(el('textarea',{id:pre+'n-'+i.id,rows:free?2:1,placeholder:T(free?'ansP':'noteP'),'aria-label':T(free?'ansP':'noteP')}));
+ if(i.type==='approve')r.append(pick(T('yes'),T('aYes'),'yes','yes'),pick(T('change'),T('aChange'),'change'),pick(T('no'),T('aNo'),'no'));
+ else if(i.type==='show')r.append(pick(T('seen'),T('aSeen'),'seen','yes'));
+ else if(free)r.append(link('yes',T('send'),()=>{const v=val(pre+'n-'+i.id);if(!v)return'';const h=wa(i.title,v,i.id+'-txt');mark(i,v);return h}));
+ else i.opts.forEach((o,n)=>r.append(pick(o,o,'o'+(n+1))));
+ b.append(r,el('p',{class:'hint'},T('how')));return b;
+}
+const ansText=a=>({yes:T('aYes'),change:T('aChange'),no:T('aNo'),seen:T('aSeen')})[a.pick]||a.text||'';
+function card(i,pre=''){
+ const tn=turn(i),a=el('article',{});
+ const m=el('div',{class:'meta'},el('span',{class:'kind'},T(i.type)),el('span',{},T(i.area)+(i.topic&&i.topic!=='general'?', '+T(i.topic):'')));
+ if(i.due&&!i.ans&&tn!=='done'){const l=i.due<today();m.append(el('span',{class:'due'+(l?' late':'')},T(l?'late':'due',fmt(day(i.due)))))}
+ a.append(m,el('h3',{},i.title));if(i.text)a.append(el('p',{class:'txt'},i.text));
+ const pics=(i.files||[]).filter(f=>f.k!=='pdf'),pdfs=(i.files||[]).filter(f=>f.k==='pdf');
+ if(pics.length)a.append(el('div',{class:'pics'},pics.map(f=>{const g=el('img',{alt:i.title}),b=el('button',{type:'button',onclick:()=>{$('view').querySelector('img').src=g.src;$('view').showModal()}},g);file(f).then(u=>g.src=u,()=>b.remove());return b})));
+ if(pdfs.length||https(i.url)){const t=el('div',{class:'tools'});pdfs.forEach(f=>{const l=el('a',{class:'btn',target:'_blank',rel:'noopener',hidden:true},T('pdf'));file(f).then(u=>{l.href=u;l.hidden=false},()=>{});t.append(l)});if(https(i.url))t.append(el('a',{class:'btn',href:i.url,target:'_blank',rel:'noopener'},T('open')));a.append(t)}
+ if(i.np&&!i.files)a.append(el('p',{class:'hint'},T('photo')));
+ const s=sent[i.id],waiting=s&&tn==='german'&&!(i.asked>s.at);
+ if(i.ans)a.append(el('div',{class:'stamp'},el('b',{},ansText(i.ans)),i.ans.note?el('span',{class:'txt'},i.ans.note):null,el('small',{},T('by',when(i.ans.at)))));
+ if(i.type==='sent')a.append(el('div',{class:'stamp'},el('b',{},T('s_'+(i.status||'new')))));
+ if(waiting)a.append(el('div',{class:'stamp'},el('b',{},T('sentA',s.l)),el('small',{},T('sentN'))),el('button',{type:'button',onclick:()=>{delete sent[i.id];store.set('jxg-sent',JSON.stringify(sent));render()}},T('redo')));
+ else if(tn==='german'&&i.type!=='sent')a.append(choose(i,pre));
+ if(i.ups?.length)a.append(el('div',{class:'ups'},i.ups.map(u=>el('div',{class:'up'},el('p',{},u.text),el('small',{},(u.by==='german'?'German':'Jamie')+', '+when(u.at))))));
+ if(!waiting&&(i.type==='sent'||i.ans)&&tn!=='done')a.append(el('div',{class:'say'},el('textarea',{id:pre+'u-'+i.id,rows:1,placeholder:T('sayP'),'aria-label':T('sayP')}),link('',T('say'),()=>{const v=val(pre+'u-'+i.id);if(!v)return'';const h=wa(i.title,v,i.id+'-say');if(tn==='german')mark(i,v);return h})));
+ return a;
+}
+function render(){
+ document.querySelectorAll('main textarea').forEach(t=>vals[t.id]=t.value);
+ document.documentElement.lang=lang;$('lang').textContent=T('lang');$('tG').textContent=T('wG');$('tJ').textContent=T('wJ');$('hS').textContent=T('hS');$('msg').placeholder=T('mP');$('msg').setAttribute('aria-label',T('hS'));$('go').textContent=T('go');$('view').querySelector('button').textContent=T('close');
+ const L=data?.items||[],g={german:[],jamie:[],done:[]};L.forEach(i=>g[turn(i)].push(i));
+ const shown=one&&(L.find(i=>i.id===one.item.id)||one.item);
+ $('one').hidden=!shown;if(shown){$('one').querySelector('h2').textContent=T('hO');$('one').querySelector('.list').replaceChildren(card(shown,'x'))}
+ const bare=!data;
+ document.querySelector('.cols').hidden=$('done').hidden=bare&&state!=='load';document.querySelector('.turns').hidden=bare;
+ $('nG').textContent=g.german.length;$('nJ').textContent=g.jamie.length;
+ for(const[k,h,n]of[['german','hG','nG'],['jamie','hJ','nJ'],['done','hD','nD']]){const l=g[k].filter(i=>!(shown&&i.id===shown.id));$(k).querySelector('h2').textContent=T(h)+(k==='done'&&l.length?' ('+l.length+')':'');$(k).hidden=!!shown&&!bare&&!l.length;$(k).querySelector('.list').replaceChildren(...(l.length?l.map(i=>card(i)):[el('p',{class:'none'},T(bare?'load':n))]))}
+ const nt=!K&&!one?'nokey':state==='bad'&&!one?'bad':'';$('note').hidden=!nt;$('note').textContent=nt?T(nt):'';
+ document.querySelector('.send').hidden=!data?.back&&!one?.back;
+ $('foot').textContent=data?.at?T('upd',when(data.at)):'';
+ document.querySelectorAll('main textarea').forEach(t=>{if(vals[t.id])t.value=vals[t.id]});
+}
+async function start(){
+ const p=new URLSearchParams(location.hash.slice(1));one=null;
+ if(p.get('k')){K=p.get('k');store.set('jxg-k',K)}else K=store.get('jxg-k')||'';
+ if(p.get('i'))try{const o=JSON.parse(new TextDecoder().decode(bytes(p.get('i'))));if(o?.item?.id&&o.item.title)one=o}catch{}
+ if(one&&!/^https:\/\/claude\.ai\/artifact\/\w+$/.test(one.back||''))one.back='';
+ state=K?'load':'none';data=null;render();
+ if(K)try{data=JSON.parse(new TextDecoder().decode(await get('data.bin')));state='ok'}catch(e){state='bad'}
+ render();
+}
+$('go').addEventListener('click',e=>{const v=val('msg');if(!v){e.preventDefault();toast(T('none'));$('msg').focus();return}e.currentTarget.href=wa('*'+T('hS')+'*',v,'new')});$('go').href='#';
+$('lang').addEventListener('click',()=>{lang=lang==='es'?'en':'es';store.set('jxg-lang',lang);render()});
+$('toG').addEventListener('click',e=>{e.preventDefault();$(one&&$('german').hidden?'one':'german').scrollIntoView()});$('toJ').addEventListener('click',e=>{e.preventDefault();$('jamie').scrollIntoView()});
+$('view').querySelector('button').addEventListener('click',()=>$('view').close());
+addEventListener('hashchange',start);
+$('flags').innerHTML=['#ffb82e','#12a3a8','#f2609a','#ff7a3d'].map((c,k)=>{const x=k*130+6;const o=(cx,cy,r)=>`M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`,d=(cx,cy,w,h)=>`M${cx} ${cy-h}L${cx+w} ${cy}L${cx} ${cy+h}L${cx-w} ${cy}z`;
+ let p=`M${x} 4h118v54`+Array(6).fill('q-9.8 18 -19.67 0').join('')+'z',m=x+59;
+ for(let a=0;a<8;a++){const t=a*Math.PI/4;p+=o(m+15*Math.cos(t),32+15*Math.sin(t),4.6)}
+ p+=o(m,32,6)+d(x+19,32,8,13)+d(x+99,32,8,13);for(let a=0;a<9;a++)p+=o(x+11+a*12,11,2);
+ return`<path fill="${c}" d="${p}"/>`}).join('');
+start();
+}
+</script>
+</body>
+</html>
