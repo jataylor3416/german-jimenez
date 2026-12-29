@@ -97,28 +97,29 @@ label{display:grid;gap:5px;font-weight:600;font-size:15px}label>*{font-weight:40
 </header>
 <div class="in">
 <p id="note" role="status" hidden></p>
+<div class="bar"><button class="new" id="new" type="button" style="flex:1"></button></div>
 <main>
 <section class="one" id="one" hidden><h2></h2><div class="list"></div></section>
 <div class="cols">
 <section id="german"><h2></h2><div class="list"></div></section>
 <section id="jamie"><h2></h2><div class="list"></div></section>
 </div>
-<section class="send" style="margin-top:32px"><h2 id="hS"></h2><textarea id="msg" rows="2"></textarea><a class="btn yes" id="go" target="_blank" rel="noopener"></a></section>
 <details class="more" id="done"><summary><h2></h2></summary><div class="list"></div></details>
 <p class="foot" id="foot"></p>
 </main>
 </div>
+<dialog id="dlg"><form id="form" novalidate></form></dialog>
 <dialog id="view"><img alt=""><button type="button"></button></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 {
 /* Nothing private lives in this file. The list is encrypted in data.json; the key is only in the link Jamie shares. */
 const $=i=>document.getElementById(i);
-const ES={lang:'English',wG:'te esperan a ti',wJ:'los tiene Jamie',hO:'Jamie te mandó esto',hG:'Te esperan a ti',hJ:'Los tiene Jamie',hD:'Terminado',nG:'Nada te espera por ahora.',nJ:'Jamie no tiene nada pendiente.',nD:'Aquí se guarda lo terminado.',load:'Cargando…',hS:'Mandarle algo a Jamie',mP:'Escribe lo que necesitas',go:'Abrir en WhatsApp',
+const ES={lang:'English',wG:'te esperan a ti',wJ:'los tiene Jamie',hO:'Jamie te mandó esto',hG:'Te esperan a ti',hJ:'Los tiene Jamie',hD:'Terminado',nG:'Nada te espera por ahora.',nJ:'Jamie no tiene nada pendiente.',nD:'Aquí se guarda lo terminado.',load:'Cargando…',hS:'Mandarle algo a Jamie',new:'Mandarle algo a Jamie',go:'Mandar por WhatsApp',kNeed:'Necesito algo',kAsk:'Tengo una pregunta',kAppr:'Pedir aprobación',kShow:'Para que lo vea',fT:'¿Qué es?',fD:'Detalles (opcional)',fA:'Negocio',fP:'Tema de la plaza',fU:'Enlace (opcional)',fPic:'¿Tienes fotos? Mándalas en el mismo chat de WhatsApp.',cancel:'Cancelar',general:'general',eU:'El enlace tiene que empezar con https://',w_need:'necesitas algo',w_ask:'pregunta',w_approve:'aprobación',w_show:'para ver',
 plaza:'Plaza Frida',cafe:'Plaza Frida Café',real:'Bienes raíces',misc:'Varios',events:'eventos',grants:'subvenciones',soccer:'canchas de fútbol',needs:'necesidades',
 show:'Para ver',ask:'Pregunta',approve:'Aprobación',sent:'Tú lo mandaste',yes:'Aprobar',change:'Necesita cambios',no:'No',seen:'Visto',send:'Contestar',aYes:'Aprobado',aChange:'Necesita cambios',aNo:'No aprobado',aSeen:'Visto',noteP:'Agrega una nota (opcional)',ansP:'Escribe la respuesta',sayP:'Escribe algo sobre esto',say:'Mandar',
 s_new:'Recibido',s_work:'En proceso',s_wait:'Jamie necesita tu respuesta',s_done:'Listo',due:'Para el {0}',late:'Era para el {0}',open:'Abrir enlace',pdf:'Abrir PDF',how:'Tu respuesta se abre en WhatsApp. Solo toca enviar.',sentA:'Preparaste: {0}',sentN:'Si ya tocaste enviar en WhatsApp, Jamie la tiene.',redo:'Contestar otra vez',upd:'Actualizado: {0}',nokey:'Abre esta página con el enlace que Jamie fijó en WhatsApp.',bad:'No se pudo cargar la lista. Revisa tu conexión o pídele a Jamie el enlace nuevo.',none:'Primero escribe algo.',close:'Cerrar',tap:'Jamie, toca para guardar:',by:'Tu respuesta, {0}',photo:'Pídele a Jamie las fotos por WhatsApp.'};
-const EN={lang:'Español',wG:'waiting on you',wJ:'with Jamie',hO:'Jamie sent you this',hG:'Waiting on you',hJ:'With Jamie',hD:'Finished',nG:'Nothing is waiting on you right now.',nJ:'Nothing is with Jamie right now.',nD:'Finished items collect here.',load:'Loading…',hS:'Send something to Jamie',mP:'Write what you need',go:'Open in WhatsApp',
+const EN={lang:'Español',wG:'waiting on you',wJ:'with Jamie',hO:'Jamie sent you this',hG:'Waiting on you',hJ:'With Jamie',hD:'Finished',nG:'Nothing is waiting on you right now.',nJ:'Nothing is with Jamie right now.',nD:'Finished items collect here.',load:'Loading…',hS:'Send something to Jamie',new:'Send something to Jamie',go:'Send on WhatsApp',kNeed:'I need something',kAsk:'I have a question',kAppr:'Get approval',kShow:'Show Jamie',fT:'What is it?',fD:'Details (optional)',fA:'Business',fP:'Plaza topic',fU:'Link (optional)',fPic:'Have photos? Send them in the same WhatsApp chat.',cancel:'Cancel',general:'general',eU:'The link has to start with https://',w_need:'you need something',w_ask:'question',w_approve:'approval',w_show:'to see',
 plaza:'Plaza Frida',cafe:'Plaza Frida Café',real:'Real estate',misc:'Miscellaneous',events:'events',grants:'grants',soccer:'soccer fields',needs:'needs',
 show:'To see',ask:'Question',approve:'Approval',sent:'You sent this',yes:'Approve',change:'Needs changes',no:'No',seen:'Seen',send:'Answer',aYes:'Approved',aChange:'Needs changes',aNo:'Not approved',aSeen:'Seen',noteP:'Add a note (optional)',ansP:'Type the answer',sayP:'Write something about this',say:'Send',
 s_new:'Received',s_work:'Working on it',s_wait:'Jamie needs your answer',s_done:'Done',due:'Due {0}',late:'Was due {0}',open:'Open link',pdf:'Open PDF',how:'Your answer opens in WhatsApp. Just press send.',sentA:'You chose: {0}',sentN:'If you pressed send in WhatsApp, Jamie has it.',redo:'Answer again',upd:'Updated: {0}',nokey:'Open this page with the link Jamie pinned in WhatsApp.',bad:'The list did not load. Check your connection, or ask Jamie for the new link.',none:'Write something first.',close:'Close',tap:'Jamie, tap to save:',by:'Your answer, {0}',photo:'Jamie can send you the photos on WhatsApp.'};
@@ -158,7 +159,7 @@ function choose(i,pre){
 const ansText=a=>({yes:T('aYes'),change:T('aChange'),no:T('aNo'),seen:T('aSeen')})[a.pick]||a.text||'';
 function card(i,pre=''){
  const tn=turn(i),a=el('article',{});
- const m=el('div',{class:'meta'},el('span',{class:'kind'},T(i.type)),el('span',{},T(i.area)+(i.topic&&i.topic!=='general'?', '+T(i.topic):'')));
+ const m=el('div',{class:'meta'},el('span',{class:'kind'},T(i.type)+(i.want?': '+T('w_'+i.want):'')),el('span',{},T(i.area)+(i.topic&&i.topic!=='general'?', '+T(i.topic):'')));
  if(i.due&&!i.ans&&tn!=='done'){const l=i.due<today();m.append(el('span',{class:'due'+(l?' late':'')},T(l?'late':'due',fmt(day(i.due)))))}
  a.append(m,el('h3',{},i.title));if(i.text)a.append(el('p',{class:'txt'},i.text));
  const pics=(i.files||[]).filter(f=>f.k!=='pdf'),pdfs=(i.files||[]).filter(f=>f.k==='pdf');
@@ -176,7 +177,7 @@ function card(i,pre=''){
 }
 function render(){
  document.querySelectorAll('main textarea').forEach(t=>vals[t.id]=t.value);
- document.documentElement.lang=lang;$('lang').textContent=T('lang');$('tG').textContent=T('wG');$('tJ').textContent=T('wJ');$('hS').textContent=T('hS');$('msg').placeholder=T('mP');$('msg').setAttribute('aria-label',T('hS'));$('go').textContent=T('go');$('view').querySelector('button').textContent=T('close');
+ document.documentElement.lang=lang;$('lang').textContent=T('lang');$('tG').textContent=T('wG');$('tJ').textContent=T('wJ');$('new').textContent=T('new');$('view').querySelector('button').textContent=T('close');
  const L=data?.items||[],g={german:[],jamie:[],done:[]};L.forEach(i=>g[turn(i)].push(i));
  const shown=one&&(L.find(i=>i.id===one.item.id)||one.item);
  $('one').hidden=!shown;if(shown){$('one').querySelector('h2').textContent=T('hO');$('one').querySelector('.list').replaceChildren(card(shown,'x'))}
@@ -185,7 +186,7 @@ function render(){
  $('nG').textContent=g.german.length;$('nJ').textContent=g.jamie.length;
  for(const[k,h,n]of[['german','hG','nG'],['jamie','hJ','nJ'],['done','hD','nD']]){const l=g[k].filter(i=>!(shown&&i.id===shown.id));$(k).querySelector('h2').textContent=T(h)+(k==='done'&&l.length?' ('+l.length+')':'');$(k).hidden=!!shown&&!bare&&!l.length;$(k).querySelector('.list').replaceChildren(...(l.length?l.map(i=>card(i)):[el('p',{class:'none'},T(bare?'load':n))]))}
  const nt=!K&&!one?'nokey':state==='bad'&&!one?'bad':'';$('note').hidden=!nt;$('note').textContent=nt?T(nt):'';
- document.querySelector('.send').hidden=!data?.back&&!one?.back;
+ $('new').hidden=!data?.back&&!one?.back;
  $('foot').textContent=data?.at?T('upd',when(data.at)):'';
  document.querySelectorAll('main textarea').forEach(t=>{if(vals[t.id])t.value=vals[t.id]});
 }
@@ -198,7 +199,28 @@ async function start(){
  if(K)try{data=JSON.parse(new TextDecoder().decode(await get('data.bin')));state='ok'}catch(e){state='bad'}
  render();
 }
-$('go').addEventListener('click',e=>{const v=val('msg');if(!v){e.preventDefault();toast(T('none'));$('msg').focus();return}e.currentTarget.href=wa('*'+T('hS')+'*',v,'new')});$('go').href='#';
+/* add form: same choices as Jamie's, sent through WhatsApp with everything packed in the link */
+let F=null;
+const enc=o=>{let s='';for(const c of new TextEncoder().encode(JSON.stringify(o)))s+=String.fromCharCode(c);return btoa(s).replace(/=+$/,'').replace(/\+/g,'-1').replace(/\//g,'-2')};
+const grab=()=>{for(const k of['t','d','a','p','u'])if($('f-'+k))F[k]=$('f-'+k).value};
+function form(){
+ const f=(l,n)=>el('label',{},T(l),n),inp=(k,t,p={})=>{const e=el(t,{id:'f-'+k,...p});e.value=F[k]||'';return e};
+ const sel=(k,o)=>{const e=el('select',{id:'f-'+k,onchange:()=>{grab();form()}},o.map(v=>el('option',{value:v},T(v))));e.value=F[k];return e};
+ $('form').replaceChildren(...[el('h2',{},T('hS')),
+  el('div',{class:'seg'},[['need','kNeed'],['ask','kAsk'],['approve','kAppr'],['show','kShow']].map(([k,l])=>el('button',{type:'button','aria-pressed':String(F.w===k),onclick:()=>{grab();F.w=k;form()}},T(l)))),
+  f('fT',inp('t','input',{maxlength:160})),f('fD',inp('d','textarea',{rows:3,maxlength:1500})),
+  el('div',{class:'two'},f('fA',sel('a',['plaza','cafe','real','misc'])),F.a==='plaza'?f('fP',sel('p',['general','events','grants','soccer','needs'])):null),
+  f('fU',inp('u','input',{type:'url',placeholder:'https://'})),el('p',{class:'hint'},T('fPic')),
+  el('div',{class:'acts'},el('button',{type:'button',onclick:()=>$('dlg').close()},T('cancel')),el('a',{class:'btn yes',id:'go',href:'#',target:'_blank',rel:'noopener',onclick:e=>{
+   grab();const t=F.t.trim(),d=F.d.trim(),u=F.u.trim();
+   if(!t||(u&&!https(u))){e.preventDefault();toast(T(t?'eU':'none'));$(t?'f-u':'f-t').focus();return}
+   const o={w:F.w,a:F.a,t};if(d)o.d=d;if(u)o.u=u;if(F.a==='plaza'&&F.p!=='general')o.p=F.p;
+   const b=((one?.back)||data?.back||'')+'#n-'+enc(o);
+   e.currentTarget.href='https://wa.me/'+to()+'?text='+encodeURIComponent(['*'+T({need:'kNeed',ask:'kAsk',approve:'kAppr',show:'kShow'}[F.w])+'*: '+t,d,u,'',T('tap')+' '+b].filter((x,n)=>x||n===3).join('\n'));
+   setTimeout(()=>{$('dlg').close();F=null},600)}},T('go')))].filter(Boolean));
+}
+$('new').addEventListener('click',()=>{F=F||{w:'need',a:'plaza',p:'general',t:'',d:'',u:''};form();$('dlg').showModal()});
+$('form').addEventListener('submit',e=>{e.preventDefault();$('go').click()});
 $('lang').addEventListener('click',()=>{lang=lang==='es'?'en':'es';store.set('jxg-lang',lang);render()});
 $('toG').addEventListener('click',e=>{e.preventDefault();$(one&&$('german').hidden?'one':'german').scrollIntoView()});$('toJ').addEventListener('click',e=>{e.preventDefault();$('jamie').scrollIntoView()});
 $('view').querySelector('button').addEventListener('click',()=>$('view').close());
